@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>MindAR.js 动画演示</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 引入 AFRAME 和 MindAR -->
+    <script src="https://cdn.jsdelivr.net/npm/aframe@1.4.2/dist/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <!-- AR 场景 -->
+    <a-scene mindar-image="imageTargetSrc: ./targets.mind;" embedded color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: true">
+
+      <a-assets>
+        <!-- 使用你的 .glb 模型 -->
+        <a-asset-item id="funvjieModel" src="0225_funvjie_v5.glb"></a-asset-item>
+      </a-assets>
+
+      <!-- 摄像头 -->
+      <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <!-- 识别到 target 后，显示并播放动画 -->
+      <a-entity mindar-image-target="targetIndex: 0">
+        <a-gltf-model src="#funvjieModel" scale="0.1 0.1 0.1" position="0 0 0">
+          <!-- 播放旋转动画 -->
+          <a-animation attribute="rotation" to="0 360 0" dur="5000" repeat="indefinite"></a-animation>
+        </a-gltf-model>
+      </a-entity>
+
+    </a-scene>
+  </body>
+</html>
