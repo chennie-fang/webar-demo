@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>MindAR.js 动画演示</title>
+    <title>MindAR.js 模型调试</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- 引入 AFRAME 和 MindAR -->
     <script src="https://cdn.jsdelivr.net/npm/aframe@1.4.2/dist/aframe.min.js"></script>
@@ -9,24 +9,45 @@
   </head>
   <body>
     <!-- AR 场景 -->
-    <a-scene mindar-image="imageTargetSrc: ./targets.mind;" embedded color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: true">
+    <a-scene mindar-image="imageTargetSrc: ./targets.mind;" 
+             embedded 
+             color-space="sRGB" 
+             renderer="colorManagement: true, physicallyCorrectLights" 
+             vr-mode-ui="enabled: false" 
+             device-orientation-permission-ui="enabled: true">
 
+      <!-- 预加载资源 -->
       <a-assets>
-        <!-- 使用你的 .glb 模型 -->
+        <!-- 你的 glb 模型 -->
         <a-asset-item id="funvjieModel" src="0225_funvjie_v5.glb"></a-asset-item>
       </a-assets>
 
       <!-- 摄像头 -->
       <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
 
-      <!-- 识别到 target 后，显示并播放动画 -->
+      <!-- 识别到 target 后，显示模型 -->
       <a-entity mindar-image-target="targetIndex: 0">
-        <a-gltf-model src="#funvjieModel" scale="0.1 0.1 0.1" position="0 0 0">
-          <!-- 播放旋转动画 -->
-          <a-animation attribute="rotation" to="0 360 0" dur="5000" repeat="indefinite"></a-animation>
+
+        <!-- 模型 -->
+        <a-gltf-model 
+          src="#funvjieModel" 
+          scale="2 2 2" 
+          position="0 0 0" 
+          rotation="0 0 0"
+          animation-mixer>
         </a-gltf-model>
+
+        <!-- 辅助坐标轴 (红X, 绿Y, 蓝Z) -->
+        <a-entity line="start: 0 0 0; end: 1 0 0; color: red"></a-entity>
+        <a-entity line="start: 0 0 0; end: 0 1 0; color: green"></a-entity>
+        <a-entity line="start: 0 0 0; end: 0 0 1; color: blue"></a-entity>
+
+        <!-- 网格地面 -->
+        <a-grid color="#ccc" width="4" height="4" position="0 -0.01 0"></a-grid>
+
       </a-entity>
 
     </a-scene>
   </body>
 </html>
+
